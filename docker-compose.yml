@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    image: travel-chat-api:latest
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env
+    environment:
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:5173}
+    restart: unless-stopped
